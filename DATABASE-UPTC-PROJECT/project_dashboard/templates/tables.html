@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>SB Admin 2 - FINANZAS Y RECAUDO</title>
+
+    <!-- Custom fonts for this template -->
+    <link href="../static/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="../static/css/sb-admin-2.min.css" rel="stylesheet">
+
+    <!-- Custom styles for this page -->
+    <link href="../static/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">DATOS MATRICULAS UPTC 2023-2</div>
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item">
+                <a class="nav-link" href="http://127.0.0.1:3000/">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span> MATRÍCULAS Y PERFIL ESTUDIANTIL</span></a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+
+            <!-- Nav Item - Charts -->
+            <li class="nav-item">
+                <a class="nav-link" href="charts.html">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>PROGRAMAS Y COBERTURA ACADÉMICA</span></a>
+            </li>
+ <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Nav Item - Tables -->
+            <li class="nav-item active">
+                <a class="nav-link" href="http://127.0.0.1:3000/tables.html">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>FINANZAS Y RECAUDO</span>
+                </a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
+
+       
+
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                    <!-- Título -->
+                    <h1 class="h3 mb-4 text-gray-800 mt-4">FINANZAS Y RECAUDO</h1>
+
+                    <!-- FILA 1: TARJETAS RESUMEN -->
+                    <div class="row">
+
+                        <!-- Total valor recaudado -->
+                        <div class="col-xl-4 col-md-6 mb-4">
+                            <div class="card border-left-info shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                                Total valor recaudado
+                                            </div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                {{ Total_recaudado }}
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <!-- icono más adecuado: dinero acumulado -->
+                                            <i class="fas fa-coins fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Valor promedio matrícula -->
+                        <div class="col-xl-4 col-md-6 mb-4">
+                            <div class="card border-left-success shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                                Valor promedio de matrícula por estudiante
+                                            </div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                                {{ Promedio_estudiante }}
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <!-- icono matrícula individual -->
+                                            <i class="fas fa-money-bill-wave fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Programa con mayor recaudo -->
+                        <div class="col-xl-4 col-md-6 mb-4">
+                            <div class="card border-left-primary shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                                Programa con mayor recaudo
+                                            </div>
+                                            <div class="h6 mb-0 font-weight-bold text-gray-800">
+                                                {{ nombre_programa }}
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <!-- icono tipo premio/ranking -->
+                                            <i class="fas fa-award fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div><!-- /row tarjetas -->
+
+                    <!-- FILA 2: GRÁFICAS SUPERIORES -->
+                    <div class="row">
+
+                        <!-- Top 10 programas por valor recaudado -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="card shadow h-100">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">
+                                        Top 10 programas por valor total recaudado
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-bar" style="height: 320px;">
+                                        <canvas id="myBarChart2"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ranking de estudiantes que más pagan -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="card shadow h-100">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">
+                                        Top 10 estudiantes con mayor valor de matrícula
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-bar" style="height: 320px;">
+                                        <canvas id="myBarChart3"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div><!-- /row gráficas superiores -->
+
+                    <!-- FILA 3: TABLA RECAUDO POR SEDE Y FACULTAD -->
+                    <div class="row">
+                        <div class="col-lg-12 mb-4">
+                            <div class="card shadow">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">
+                                        Recaudo total por sede y facultad
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                            <thead>
+                                                <tr>
+                                                    {% for column in columns_sedefacultad %}
+                                                        <th scope="col">{{ column }}</th>
+                                                    {% endfor %}
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for fila in Recaudo_x_sede_rows %}
+                                                <tr>
+                                                    {% for column in columns_sedefacultad %}
+                                                        <td>{{ fila[column] }}</td>
+                                                    {% endfor %}
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- /row tabla sede-facultad -->
+
+                    <!-- FILA 4: PROMEDIO POR PROGRAMA + CUARTILES -->
+                    <div class="row">
+
+                        <!-- Tabla promedio por programa -->
+                        <div class="col-lg-12 mb-4">
+                            <div class="card shadow h-100">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">
+                                        Valor promedio de matrícula por programa
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered" id="dataTable2" width="100%" cellspacing="0">
+                                            <thead>
+                                                <tr>
+                                                    {% for column in columns_promedio %}
+                                                        <th scope="col">{{ column }}</th>
+                                                    {% endfor %}
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for fila in Promedio_x_programa_rows %}
+                                                <tr>
+                                                    {% for column in columns_promedio %}
+                                                        <td>{{ fila[column] }}</td>
+                                                    {% endfor %}
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gráfica de cuartiles -->
+                        <div class="col-lg-12 mb-4">
+                            <div class="card shadow h-100">
+                                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                    <h6 class="m-0 font-weight-bold text-primary">
+                                        Distribución por cuartiles del valor de matrícula
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-area" style="height: 260px;">
+                                        <canvas id="myCuartilesAreaChart"></canvas>
+                                    </div>
+                                    <div class="mt-3">
+                                        <p class="mb-1"><strong>Interpretación:</strong></p>
+                                        <p class="text-muted mb-0">
+                                            • El <strong>25 %</strong> de los estudiantes paga menos que Q1.<br>
+                                            • El <strong>50 %</strong> paga menos que la mediana (Q2).<br>
+                                            • El <strong>25 %</strong> superior paga más que Q3.<br>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div><!-- /row promedios + cuartiles -->
+
+                    <!-- FILA 5: CORRELACIÓN -->
+                    <div class="row">
+                        <div class="col-lg-12 mb-4">
+                            <div class="card shadow">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">
+                                        Correlación entre tamaño del programa y valor total de matrícula
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-bar" style="height: 320px;">
+                                        <canvas id="scatterChart"></canvas>
+                                    </div>
+                                    <p class="mt-3 text-muted mb-0">
+                                        Cada punto representa un programa académico: en el eje X se muestra el número de estudiantes
+                                        y en el eje Y el valor total recaudado en matrículas.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- /row correlación -->
+
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+
+                
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Logout Modal-->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                    <a class="btn btn-primary" href="login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="../static/vendor/jquery/jquery.min.js"></script>
+    <script src="../static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="../static/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="../static/js/sb-admin-2.min.js"></script>
+
+    <!-- Page level plugins -->
+    <script src="../static/vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="../static/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+    <script src="../static/vendor/chart.js/Chart.min.js"></script>
+
+    <!-- Page level custom scripts -->
+    <script src="../static/js/demo/datatables-demo.js"></script>
+    <script src="../static/js/demo/chart-bar-demo.js"></script>
+    <script src="../static/js/demo/chart-area-demo.js"></script>
+</body>
+
+</html>
